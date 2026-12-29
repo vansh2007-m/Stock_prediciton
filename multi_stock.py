@@ -43,7 +43,7 @@ def train_stock_model(ticker):
     )
 
     if data.empty:
-        raise ValueError(f"No data downloaded for TCS.NS")
+        raise ValueError(f"No data downloaded for {ticker}")
 
     if isinstance(data.columns, pd.MultiIndex):
         data.columns = data.columns.get_level_values(0)
