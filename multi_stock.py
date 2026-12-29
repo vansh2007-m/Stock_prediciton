@@ -34,12 +34,12 @@ def train_stock_model(ticker):
     # ---------------- Download data ----------------
 
     data = yf.download(
-        ticker,
-        period="15y",
-        interval="1d",
-        end="2026-09-03",
-        auto_adjust=False
-    )
+    ticker,
+    period="15y",
+    interval="1d",
+    auto_adjust=False,
+    progress=False
+)
 
     # ---------------- Feature Engineering ----------------
 
