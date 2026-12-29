@@ -100,6 +100,9 @@ def train_stock_model(ticker):
 
     split_index = int(len(X) * 0.8)
 
+    if split_index <= 5 or split_index >= len(X):
+        raise ValueError(f"Insufficient data for training/testing {ticker}")
+    
     X_train = X.iloc[:split_index]
     X_test = X.iloc[split_index:]
 
