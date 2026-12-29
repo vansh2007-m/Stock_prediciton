@@ -43,10 +43,10 @@ def train_stock_model(ticker):
     )
 
     if data.empty:
-    raise ValueError(f"No data downloaded for {ticker}")
+        raise ValueError(f"No data downloaded for {ticker}")
 
     if isinstance(data.columns, pd.MultiIndex):
-    data.columns = data.columns.get_level_values(0)
+        data.columns = data.columns.get_level_values(0)
     # ---------------- Feature Engineering ----------------
 
     data["MA5"] = data["Close"].rolling(window=5).mean()
