@@ -10,10 +10,16 @@ from sklearn.metrics import classification_report
 import joblib
 import yfinance as yf
 
-data = yf.download("TCS.NS", period="15y", interval="1d", end="2026-09-03",auto_adjust=False)
+data = yf.download(
+    "TCS.NS",
+    period="15y",
+    interval="1d",
+    auto_adjust=False,
+    progress=False
+)
 
 if data.empty:
-    raise ValueError(f"No data downloaded for {ticker}")
+    raise ValueError(f"No data downloaded for TCS.NS")
 
 if isinstance(data.columns, pd.MultiIndex):
     data.columns = data.columns.get_level_values(0)
