@@ -44,7 +44,7 @@ def predict_stock(ticker):
 
     if not model_path.exists():
         raise FileNotFoundError(
-        f"Model not found: {model_path}. Run multi_stock.py first."
+            f"Model not found: {model_path}. Run multi_stock.py first."
        )
 
     model = joblib.load(model_path)
@@ -56,6 +56,9 @@ def predict_stock(ticker):
         interval="1d",
         auto_adjust=False
     )
+
+    if data.empty:
+        raise ValueError(f"No data downloaded for {ticker}")
 
     # 3. Handle MultiIndex columns from yfinance
     if isinstance(data.columns, pd.MultiIndex):
@@ -86,6 +89,9 @@ def predict_stock(ticker):
 
     data = data.dropna()
 
+    if data.empty:
+        raise ValueError(f"Insufficient valid data for {ticker}")
+    
     # 6. Select the latest available trading day's data
     latest_data = data[features].iloc[[-1]]
 
