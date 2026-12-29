@@ -164,10 +164,10 @@ def train_stock_model(ticker):
     )
 
     final_model.fit(X_train, y_train)
-    joblib.dump(
-    final_model,
-    f"{ticker}_random_forest_model.pkl"
-    )
+    
+    model_path = BASE_DIR / f"{ticker}_random_forest_model.pkl"
+
+    joblib.dump(final_model, model_path)
 
     print(f"Model saved for {ticker}")
 
