@@ -1,7 +1,9 @@
+from pathlib import Path
 import pandas as pd
 import yfinance as yf
 import joblib
 
+BASE_DIR = Path(__file__).resolve().parent
 
 # Stocks for which we trained models
 stocks = [
