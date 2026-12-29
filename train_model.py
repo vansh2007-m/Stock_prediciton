@@ -12,6 +12,12 @@ import yfinance as yf
 
 data = yf.download("TCS.NS", period="15y", interval="1d", end="2026-09-03",auto_adjust=False)
 
+if data.empty:
+    raise ValueError(f"No data downloaded for {ticker}")
+
+if isinstance(data.columns, pd.MultiIndex):
+    data.columns = data.columns.get_level_values(0)
+
 #--------------Feature Engineering-------------------------------------------------------------------
 
 data["MA5"] = data["Close"].rolling(window=5).mean()
