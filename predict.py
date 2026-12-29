@@ -40,9 +40,14 @@ def predict_stock(ticker):
     print("=" * 50)
 
     # 1. Load the trained model
-    model = joblib.load(
-        f"{ticker}_random_forest_model.pkl"
-    )
+    model_path = BASE_DIR / f"{ticker}_random_forest_model.pkl"
+
+    if not model_path.exists():
+        raise FileNotFoundError(
+        f"Model not found: {model_path}. Run multi_stock.py first."
+       )
+
+    model = joblib.load(model_path)
 
     # 2. Download recent data
     data = yf.download(
