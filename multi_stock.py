@@ -6,8 +6,9 @@ from sklearn.model_selection import TimeSeriesSplit
 from sklearn.dummy import DummyClassifier
 from sklearn.metrics import accuracy_score
 import joblib
+from pathlib import Path
 
-
+BASE_DIR = Path(__file__).resolve().parent
 # --------------------------------------------------
 # Stocks to compare
 # --------------------------------------------------
