@@ -81,6 +81,9 @@ def train_stock_model(ticker):
 
     data = data.dropna()
 
+    if data.empty:
+        raise ValueError(f"Insufficient valid data for {ticker}")
+
     # ---------------- Features ----------------
 
     features = [
